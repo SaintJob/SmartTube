@@ -248,33 +248,4 @@
         <item name="cardSelectedBackground">@color/card_selected_background_white_grey</item>
     </style>
     <!--  End Color scheme: Dark Blue (OLED)  -->
-    <!--  Color scheme: SMRTtube Glass  -->
-    <style name="App.Theme.Glass.Browse" parent="App.Theme.Leanback.Browse">
-        <item name="android:windowBackground">@drawable/smrt_glass_background</item>
-        <item name="shelfBackground">@drawable/smrt_glass_background</item>
-        <item name="brandColor">@color/glass_panel</item>
-        <item name="brandAccentColor">@color/glass_orb</item>
-        <item name="cardDefaultBackground">@color/glass_card</item>
-        <item name="cardSelectedBackground">@color/card_selected_background_white</item>
-        <item name="cardProgressStyle">@style/ProgressBarHorizontal.Glass</item>
-        <item name="appLogo">@null</item>
-        <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
-    </style>
-    <style name="App.Theme.Glass.Player" parent="App.Theme.Leanback.Player">
-        <item name="playbackProgressPrimaryColor">@color/glass_accent</item>
-        <item name="playbackProgressSecondaryColor">@color/glass_secondary</item>
-        <item name="playbackControlsIconHighlightColor">@color/glass_accent</item>
-        <item name="shelfBackground">@android:color/black</item>
-        <item name="cardDefaultBackground">@color/glass_card</item>
-        <item name="cardProgressStyle">@style/ProgressBarHorizontal.Glass</item>
-        <item name="android:colorAccent" tools:targetApi="21">@color/glass_accent</item>
-    </style>
-    <style name="App.Theme.Glass.Preferences" parent="App.Theme.Leanback.Preferences">
-        <item name="android:colorPrimary" tools:targetApi="21">@color/glass_dialog</item>
-        <item name="android:colorAccent" tools:targetApi="21">@color/glass_orb</item>
-    </style>
-    <style name="ProgressBarHorizontal.Glass" parent="@android:style/Widget.ProgressBar.Horizontal">
-        <item name="android:progressDrawable">@drawable/progress_bar_glass</item>
-    </style>
-    <!--  End Color scheme: SMRTtube Glass  -->
 </resources>

@@ -68,10 +68,4 @@
     <color name="lb_speech_orb_not_recording">@color/orb_color</color>
     <color name="lb_speech_orb_not_recording_pulsed">@color/orb_bright_color</color>
     <color name="lb_speech_orb_not_recording_icon">@color/orb_icon_color</color>
-    <color name="glass_panel">#1AFFFFFF</color>
-    <color name="glass_card">#24FFFFFF</color>
-    <color name="glass_orb">#40FFFFFF</color>
-    <color name="glass_secondary">#80FFFFFF</color>
-    <color name="glass_accent">#FFFFFF</color>
-    <color name="glass_dialog">#F2121218</color>
 </resources>

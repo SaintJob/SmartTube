@@ -101,6 +101,13 @@ public class VideoCardPresenter extends LongClickPresenter {
         // NOTE: has visual bug with rounded corners
         //view.setBackgroundColor(backgroundColor);
 
+        // SMRTtube: outline around the card (themes without the attribute get none)
+        if (VERSION.SDK_INT >= 23) {
+            int outline = Helpers.getThemeAttr(view.getContext(),
+                    selected ? R.attr.smrtCardOutlineSelected : R.attr.smrtCardOutline);
+            view.setForeground(outline != 0 ? ContextCompat.getDrawable(view.getContext(), outline) : null);
+        }
+
         View infoField = view.findViewById(R.id.info_field);
         if (infoField != null) {
             infoField.setBackgroundColor(backgroundColor);
@@ -135,7 +142,9 @@ public class VideoCardPresenter extends LongClickPresenter {
                 video.isShorts ? context.getString(R.string.header_shorts).toUpperCase() :
                 video.badge
         );
-        cardView.setBadgeColor(video.hasNewContent || video.isLive || video.isUpcoming ?
+        int newBadge = Helpers.getThemeAttr(context, R.attr.smrtBadge);
+        cardView.setBadgeColor(video.hasNewContent && newBadge != 0 ? ContextCompat.getColor(context, newBadge) :
+                video.hasNewContent || video.isLive || video.isUpcoming ?
                 ContextCompat.getColor(context, R.color.dark_red) : ContextCompat.getColor(context, R.color.black));
 
         if (mCardPreviewType != MainUIData.CARD_PREVIEW_DISABLED) {

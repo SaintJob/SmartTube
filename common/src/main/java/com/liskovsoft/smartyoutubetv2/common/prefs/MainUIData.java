@@ -205,6 +205,10 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
         return mColorSchemes;
     }
 
+    public ColorScheme getSmrtColorScheme() {
+        return mColorSchemes.get(8);
+    }
+
     public ColorScheme getColorScheme() {
         return mColorSchemes.get(mColorSchemeIndex);
     }
@@ -421,12 +425,13 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
                 "App.Theme.Leanback.Blue.OLED.Browse",
                 "App.Theme.Leanback.Blue.Preferences",
                 mContext));
-        // SMRTtube. Keep new schemes at the end: the saved setting is an index.
+        // SMRTtube. Keep this at position 8: the saved setting is an index.
+        String smrt = new SmrtThemeData(mContext).getStylePrefix();
         mColorSchemes.add(new ColorScheme(
-                R.string.color_scheme_glass,
-                "App.Theme.Glass.Player",
-                "App.Theme.Glass.Browse",
-                "App.Theme.Glass.Preferences",
+                R.string.color_scheme_smrt,
+                smrt + ".Player",
+                smrt + ".Browse",
+                smrt + ".Preferences",
                 mContext));
     }
 

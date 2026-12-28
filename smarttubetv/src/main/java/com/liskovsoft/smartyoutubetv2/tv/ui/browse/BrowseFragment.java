@@ -126,6 +126,12 @@ public class BrowseFragment extends BrowseSupportFragment implements BrowseView 
         getHeadersSupportFragment().setOnHeaderClickedListener(
                 (viewHolder, row) -> {
                     long headerId = row.getHeaderItem().getId();
+
+                    if (headerId == BrowsePresenter.SECTION_SMRT) {
+                        com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.SmrtThemePresenter.instance(getContext()).show();
+                        return;
+                    }
+
                     int newPosition = indexOf(headerId);
 
                     if (getHeadersSupportFragment().getSelectedPosition() != newPosition) {

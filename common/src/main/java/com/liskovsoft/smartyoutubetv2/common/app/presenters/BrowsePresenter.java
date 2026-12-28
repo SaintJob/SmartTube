@@ -7,6 +7,7 @@ import android.util.Pair;
 
 import androidx.annotation.Nullable;
 
+import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.SmrtThemePresenter;
 import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.sharedutils.helpers.Helpers;
@@ -58,6 +59,7 @@ import io.reactivex.Observable;
 import io.reactivex.disposables.Disposable;
 
 public class BrowsePresenter extends BasePresenter<BrowseView> implements SectionPresenter, VideoGroupPresenter, AccountChangeListener {
+    public static final int SECTION_SMRT = 1_000_001;
     private static final String TAG = BrowsePresenter.class.getSimpleName();
     @SuppressLint("StaticFieldLeak")
     private static BrowsePresenter sInstance;
@@ -234,6 +236,9 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private void initPinnedSections() {
         mSections.clear();
 
+        // SMRTtube: shortcut to the theme editor at the top of the sidebar
+        mSections.add(new BrowseSection(SECTION_SMRT, "SMRTtube-instellingen", BrowseSection.TYPE_SETTINGS_GRID, R.drawable.icon_settings));
+
         Collection<Video> pinnedItems = getSidebarService().getPinnedItems();
 
         for (Video item : pinnedItems) {
@@ -263,6 +268,8 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     private void initSettingsGridMapping() {
+        mSettingsGridMapping.put(SECTION_SMRT, () -> Collections.singletonList(new SettingsItem(
+                "Thema-editor", () -> SmrtThemePresenter.instance(getContext()).show(), R.drawable.settings_main_ui)));
         mSettingsGridMapping.put(MediaGroup.TYPE_SETTINGS, () -> mDataSourcePresenter.getSettingItems(getContext()));
     }
 
@@ -311,6 +318,9 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         }
 
         int index = 0;
+
+        // Don't boot into the shortcut section
+        mBootSectionIndex = mSections.size() > 1 ? 1 : 0;
 
         for (BrowseSection section : mErrorSections) {
             getView().addSection(index++, section);
@@ -501,6 +511,10 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
     @Override
     public void onSectionLongPressed(int sectionId) {
+        if (sectionId == SECTION_SMRT) {
+            return;
+        }
+
         SectionMenuPresenter.instance(getContext()).showMenu(findSectionById(sectionId));
     }
 
